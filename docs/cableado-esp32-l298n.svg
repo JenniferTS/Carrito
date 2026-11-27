@@ -1,0 +1,105 @@
+<svg viewBox="0 0 760 520" width="1520" height="1040" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama: seis señales del ESP32 al L298N. D25 a ENA, D26 a IN1, D27 a IN2 para el motor A; D32 a IN3, D23 a IN4, D33 a ENB para el motor B. Jumpers ENA y ENB quitados. GND del ESP32, del L298N y de la batería unidos."><rect width="100%" height="100%" fill="#ffffff"/><text x="20" y="30" font-family="Segoe UI,sans-serif" font-weight="700" font-size="17" fill="#17201d">Carrito RC: ESP32 DevKit V1 + L298N</text><g transform="translate(0,22)">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#17201d"/>
+          </marker>
+        </defs>
+
+        <!-- ESP32 -->
+        <rect x="20" y="70" width="170" height="300" rx="8" fill="none" stroke="#17201d" stroke-width="1.5"/>
+        <text x="105" y="58" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="700" font-size="14" fill="#17201d">ESP32 DevKit V1</text>
+        <text x="105" y="388" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#17201d" opacity=".6">por USB (5 V)</text>
+
+        <!-- L298N -->
+        <rect x="430" y="70" width="170" height="300" rx="8" fill="none" stroke="#17201d" stroke-width="1.5"/>
+        <text x="515" y="58" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="700" font-size="14" fill="#17201d">L298N</text>
+
+        <!-- Canal A: D25 ENA, D26 IN1, D27 IN2 -->
+        <g font-family="IBM Plex Mono,monospace" font-size="12">
+          <g stroke="#2f6f9f" stroke-width="2.2" fill="none">
+            <line x1="190" y1="110" x2="430" y2="110"/>
+            <line x1="190" y1="140" x2="430" y2="140"/>
+            <line x1="190" y1="170" x2="430" y2="170"/>
+          </g>
+          <g fill="#2f6f9f">
+            <circle cx="190" cy="110" r="4"/><circle cx="190" cy="140" r="4"/><circle cx="190" cy="170" r="4"/>
+            <circle cx="430" cy="110" r="4"/><circle cx="430" cy="140" r="4"/><circle cx="430" cy="170" r="4"/>
+          </g>
+          <g fill="#17201d" text-anchor="end">
+            <text x="180" y="114">D25</text><text x="180" y="144">D26</text><text x="180" y="174">D27</text>
+          </g>
+          <g fill="#17201d">
+            <text x="440" y="114">ENA</text><text x="440" y="144">IN1</text><text x="440" y="174">IN2</text>
+          </g>
+          <text x="310" y="104" text-anchor="middle" fill="#2f6f9f" font-size="11">PWM velocidad A</text>
+        </g>
+
+        <!-- Canal B: D32 IN3, D23 IN4, D33 ENB -->
+        <g font-family="IBM Plex Mono,monospace" font-size="12">
+          <g stroke="#d9480f" stroke-width="2.6" fill="none">
+            <line x1="190" y1="210" x2="430" y2="210"/>
+            <line x1="190" y1="240" x2="430" y2="240"/>
+            <line x1="190" y1="270" x2="430" y2="270"/>
+          </g>
+          <g fill="#d9480f">
+            <circle cx="190" cy="210" r="4"/><circle cx="190" cy="240" r="4"/><circle cx="190" cy="270" r="4"/>
+            <circle cx="430" cy="210" r="4"/><circle cx="430" cy="240" r="4"/><circle cx="430" cy="270" r="4"/>
+          </g>
+          <g fill="#17201d" text-anchor="end" font-weight="600">
+            <text x="180" y="214">D32</text><text x="180" y="244">D23</text><text x="180" y="274">D33</text>
+          </g>
+          <g fill="#17201d" font-weight="600">
+            <text x="440" y="214">IN3</text><text x="440" y="244">IN4</text><text x="440" y="274">ENB</text>
+          </g>
+          <text x="310" y="204" text-anchor="middle" fill="#d9480f" font-size="11">revisar: ¿suelto o en D33?</text>
+          <text x="310" y="264" text-anchor="middle" fill="#d9480f" font-size="11">PWM velocidad B</text>
+        </g>
+
+        <!-- Jumpers ENA/ENB -->
+        <g font-family="IBM Plex Sans,sans-serif" font-size="11">
+          <rect x="482" y="100" width="22" height="18" rx="3" fill="none" stroke="#17201d" stroke-dasharray="3 3"/>
+          <text x="512" y="113" fill="#17201d" opacity=".75">sin jumper</text>
+          <rect x="482" y="260" width="22" height="18" rx="3" fill="none" stroke="#d9480f" stroke-width="1.6" stroke-dasharray="3 3"/>
+          <text x="512" y="273" fill="#d9480f" font-weight="600">sin jumper</text>
+          <text x="400" y="128" text-anchor="end" fill="#17201d" opacity=".7">10k a GND</text>
+          <text x="400" y="288" text-anchor="end" fill="#17201d" opacity=".7">10k a GND</text>
+        </g>
+
+        <!-- Salidas y motores -->
+        <g font-family="IBM Plex Mono,monospace" font-size="12">
+          <g fill="#17201d" text-anchor="end">
+            <text x="590" y="134">OUT1</text><text x="590" y="164">OUT2</text>
+          </g>
+          <g fill="#d9480f" text-anchor="end" font-weight="600">
+            <text x="590" y="219">OUT3</text><text x="590" y="249">OUT4</text>
+          </g>
+          <polyline points="600,130 650,130 650,138 668,138" fill="none" stroke="#2f6f9f" stroke-width="2"/>
+          <polyline points="600,160 650,160 650,152 668,152" fill="none" stroke="#2f6f9f" stroke-width="2"/>
+          <circle cx="695" cy="145" r="26" fill="none" stroke="#2f6f9f" stroke-width="2"/>
+          <text x="695" y="149" text-anchor="middle" fill="#2f6f9f" font-weight="600">M A</text>
+
+          <polyline points="600,215 650,215 650,225 668,225" fill="none" stroke="#d9480f" stroke-width="2.4"/>
+          <polyline points="600,245 650,245 650,239 668,239" fill="none" stroke="#d9480f" stroke-width="2.4"/>
+          <circle cx="695" cy="232" r="26" fill="none" stroke="#d9480f" stroke-width="2.6"/>
+          <text x="695" y="236" text-anchor="middle" fill="#d9480f" font-weight="700">M B</text>
+          <text x="695" y="276" text-anchor="middle" fill="#d9480f" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="600">gira sola</text>
+        </g>
+
+        <!-- GND común y batería -->
+        <g font-family="IBM Plex Mono,monospace" font-size="12">
+          <line x1="190" y1="330" x2="430" y2="330" stroke="#3b3f3e" stroke-width="3"/>
+          <circle cx="190" cy="330" r="4" fill="#3b3f3e"/><circle cx="430" cy="330" r="4" fill="#3b3f3e"/>
+          <text x="180" y="334" text-anchor="end" fill="#17201d" font-weight="600">GND</text>
+          <text x="440" y="334" fill="#17201d" font-weight="600">GND</text>
+          <text x="310" y="322" text-anchor="middle" fill="#17201d" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="600">GND común (obligatorio)</text>
+          <text x="590" y="358" text-anchor="end" fill="#17201d">+12V</text>
+
+          <rect x="640" y="340" width="100" height="44" rx="5" fill="none" stroke="#17201d" stroke-width="1.5"/>
+          <text x="690" y="360" text-anchor="middle" fill="#17201d" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="600">Batería</text>
+          <text x="690" y="376" text-anchor="middle" fill="#17201d" font-size="11" opacity=".7">motores</text>
+          <line x1="640" y1="354" x2="602" y2="354" stroke="#17201d" stroke-width="1.8" marker-end="url(#ah)"/>
+          <text x="626" y="346" text-anchor="middle" fill="#17201d" font-size="11">+</text>
+          <polyline points="640,374 620,374 620,405 300,405 300,330" fill="none" stroke="#3b3f3e" stroke-width="3"/><circle cx="300" cy="330" r="4" fill="#3b3f3e"/>
+          <text x="630" y="368" text-anchor="middle" fill="#17201d" font-size="11">−</text>
+        </g>
+      </g><text x="20" y="470" font-family="Segoe UI,sans-serif" font-size="12" fill="#5d6b66">Esquema, no orden fisico de pines. En la placa D32 y D33 estan uno al lado del otro.</text><text x="20" y="488" font-family="Segoe UI,sans-serif" font-size="12" fill="#5d6b66">GND del ESP32, del L298N y negativo de bateria unidos. Quitar jumpers ENA/ENB.</text><text x="20" y="506" font-family="Segoe UI,sans-serif" font-size="12" fill="#5d6b66">Recomendado: resistencia 10k de ENA a GND y de ENB a GND. Firmware: firmware/carrito_esp32.</text></svg>
