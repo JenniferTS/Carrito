@@ -123,10 +123,13 @@ class DriveView(context: Context, val state: DriveState,
         canvas.save(); canvas.translate(450f,139f)
         paint.style=Paint.Style.STROKE; paint.strokeWidth=1f; paint.color=Color.argb(65,45,226,230)
         canvas.drawCircle(0f,0f,52f,paint)
-        for(side in listOf(-1,1)) for(y in listOf(-24f,24f)) {
+        // 3 ruedas: dos motrices atras (izquierda/derecha) y una rueda loca adelante.
+        for(side in listOf(-1,1)) {
             paint.style=Paint.Style.FILL; paint.color=Color.rgb(53,78,99)
-            canvas.drawRoundRect(RectF(side*21f-6,y-11,side*21f+6,y+11),3f,3f,paint)
+            canvas.drawRoundRect(RectF(side*23f-7,10f,side*23f+7,36f),3f,3f,paint)
         }
+        paint.style=Paint.Style.STROKE; paint.strokeWidth=1.5f; paint.color=Color.rgb(83,108,129)
+        canvas.drawCircle(0f,-49f,6f,paint)
         paint.style=Paint.Style.FILL; paint.color=Color.rgb(27,49,68)
         canvas.drawRoundRect(RectF(-18f,-43f,18f,43f),8f,8f,paint)
         paint.style=Paint.Style.STROKE; paint.strokeWidth=1.5f; paint.color=cyan
